@@ -54,7 +54,8 @@ body {
   background: #fff;
   -webkit-text-size-adjust: 100%;
 }
-.wrap { max-width: 1288px; margin: 0 auto; padding: 24px 16px 32px; overflow-x: hidden; }
+/* Kein seitlicher Abstand: den Seitenrand gibt das CMS vor, das Modul ist so breit wie die Teaser */
+.wrap { max-width: none; margin: 0; padding: 24px 0 32px; overflow-x: hidden; }
 
 /* Topline + Titel bilden einen Block; die Pfeile stehen daneben und beeinflussen den Abstand nicht */
 .page-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin: 0 0 20px; }
@@ -118,7 +119,7 @@ body {
 .facts div:last-child { padding-bottom: 0; border-bottom: 0; }
 
 /* Karte */
-.map-panel { min-width: 0; margin: 0; }
+.map-panel { min-width: 0; margin: 0; padding: 0 2px; } /* 2 px Reserve, damit die Aussenlinie nicht abgeschnitten wird */
 /* Reine Anzeige: nicht klickbar, nicht fokussierbar */
 .map { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; -webkit-user-select: none; user-select: none; }
 .outline polygon { fill: none; stroke: var(--granit); stroke-width: 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -134,7 +135,7 @@ body {
   .city circle { r: 7px; }
 }
 @media (min-width: 761px) {
-  .wrap { padding: 32px 24px 40px; }
+  .wrap { padding: 32px 0 40px; }
   .page-intro { flex-wrap: nowrap; margin-bottom: 40px; }
   .topline { font-size: clamp(32px, 3.6vw, 42px); }
   .title { font-size: clamp(32px, 3.5vw, 40px); }
